@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Carrossel de Letras</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #f0f0f0;
+    }
+
+    .carrossel-container {
+      width: 300px;
+      overflow: hidden;
+      border: 2px solid #333;
+      border-radius: 10px;
+      background: #fff;
+      position: relative;
+    }
+
+    .carrossel-track {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+    }
+
+    .letra {
+      min-width: 300px;
+      min-height: 200px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 5rem;
+      font-weight: bold;
+      color: #fff;
+    }
+
+    .letra:nth-child(1) { background: #e74c3c; }
+    .letra:nth-child(2) { background: #3498db; }
+    .letra:nth-child(3) { background: #2ecc71; }
+    .letra:nth-child(4) { background: #f1c40f; }
+    .letra:nth-child(5) { background: #9b59b6; }
+
+    .seta {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 2rem;
+      background: rgba(0,0,0,0.5);
+      color: #fff;
+      border: none;
+      padding: 10px;
+      cursor: pointer;
+      z-index: 1;
+    }
+
+    .esquerda { left: 10px; }
+    .direita { right: 10px; }
+  </style>
+</head>
+<body>
+
+  <div class="carrossel-container">
+    <button class="seta esquerda">&#10094;</button>
+    <div class="carrossel-track">
+      <div class="letra">A</div>
+      <div class="letra">B</div>
+      <div class="letra">C</div>
+      <div class="letra">D</div>
+      <div class="letra">E</div>
+    </div>
+    <button class="seta direita">&#10095;</button>
+  </div>
+
+  <script>
+    const track = document.querySelector('.carrossel-track');
+    const letras = document.querySelectorAll('.letra');
+    const btnEsq = document.querySelector('.esquerda');
+    const btnDir = document.querySelector('.direita');
+
+    let index = 0;
+
+    function atualizarCarrossel() {
+      track.style.transform = `translateX(${-index * 300}px)`;
+    }
+
+    btnDir.addEventListener('click', () => {
+      index++;
+      if (index >= letras.length) index = 0;
+      atualizarCarrossel();
+    });
+
+    btnEsq.addEventListener('click', () => {
+      index--;
+      if (index < 0) index = letras.length - 1;
+      atualizarCarrossel();
+    });
+  </script>
+
+</body>
+</html>
